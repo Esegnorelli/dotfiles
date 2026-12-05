@@ -123,6 +123,27 @@ como instalado de terceiros e ignora `ghostty.conf`, `foot.ini` e `neovim.lua`.
 Terminais foot já abertos só pegam a paleta deste tema depois de reabertos; o
 Ghostty recarrega sozinho.
 
+## Ubuntu: oh-my-bash
+
+A pasta `ubuntu/` instala o [oh-my-bash](https://github.com/ohmybash/oh-my-bash)
+com o tema `robbyrussell` para o seu usuário e para o root.
+
+| Caminho | O que faz |
+|---|---|
+| `ubuntu/bashrc` | `.bashrc` do oh-my-bash: tema `robbyrussell`, todos os aliases e completions, e todos os plugins menos `starship` (troca o prompt), `tmux-autoattach` e `zellij-autoattach` (abrem todo terminal dentro do multiplexador) |
+| `ubuntu/install.sh` | Instala as dependências dos plugins, clona o oh-my-bash em `~` e em `/root` e copia o `bashrc` para os dois, com backup do `.bashrc` antigo |
+
+```bash
+git clone https://github.com/Esegnorelli/dotfiles ~/dotfiles
+~/dotfiles/ubuntu/install.sh
+exec bash
+```
+
+O script pede sudo. Ele instala pelo apt `direnv`, `fasd`, `fzf`, `tmux`,
+`virtualenvwrapper`, `zoxide` e `python3-argcomplete`, e o `jump` pelo `.deb`
+oficial do GitHub. Sem eles, cada terminal novo avisa que o plugin não achou o
+programa.
+
 ## Créditos
 
 - [Solarized](https://ethanschoonover.com/solarized/), de Ethan Schoonover
